@@ -1,0 +1,117 @@
+name: AgendaTurnos CI/CD
+
+# Se revisa cada propuesta hacia main y el código que finalmente llega a main.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Compose recibe esta etiqueta en lugar de la etiqueta local.
+env:
+  AGENDA_TAG: ${{ github.sha }}
+
+jobs:
+  # Se construye una sola imagen por ejecución y se comprueba la sintaxis de Nginx.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validar Compose y construir la imagen
+        run: |
+          docker compose config -q
+          docker build -t "agendaturnos:$AGENDA_TAG" .
+          docker run --rm "agendaturnos:$AGENDA_TAG" nginx -t
+      # Los jobs tienen máquinas distintas. El artefacto evita reconstruir la imagen.
+      - name: Exportar la imagen
+        run: docker save -o agenda.tar "agendaturnos:$AGENDA_TAG"
+      - name: Guardar la imagen en esta ejecución
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: imagen-agenda
+          path: agenda.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  # Si falla build, no se inicia la prueba HTTP.
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el script y los archivos de referencia
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Descargar la imagen de build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: imagen-agenda
+      - name: Iniciar el contenedor de prueba
+        run: |
+          docker load -i agenda.tar
+          docker run -d --name agendaturnos-test -p 127.0.0.1:8080:80 "agendaturnos:$AGENDA_TAG"
+      # Un código distinto de 200, una diferencia de contenido o la falta del marcador detiene el flujo.
+      - name: Probar portada, estilos y verificacion.html
+        run: bash scripts/probar.sh
+      - name: Revisar los logs si hay un fallo
+        if: failure()
+        run: docker logs agendaturnos-test
+      - name: Retirar el contenedor de prueba
+        if: always()
+        run: docker rm -f agendaturnos-test
+
+  # Solo se simula el despliegue de un push a main que ya superó test.
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener Compose y el script de verificación
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Descargar la misma imagen probada
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: imagen-agenda
+      - name: Levantar el entorno de desarrollo con Compose
+        run: |
+          docker load -i agenda.tar
+          docker compose up -d --no-build --pull never
+      # La medición del runner permite contrastar las pruebas que se hacen en Docker Desktop.
+      - name: Registrar estado, tres muestras de recursos y accesos de control
+        run: |
+          docker compose ps
+          docker compose ps --status running --services | grep -Fx web
+          bash scripts/medir.sh
+      # Además de imprimir el estado, se exige que el servicio web siga activo.
+      - name: Comprobar estado y consultar http://localhost:8080/verificacion.html
+        run: |
+          docker compose ps
+          docker compose ps --status running --services | grep -Fx web
+          bash scripts/probar.sh
+      # La captura se hace al final para no sumar tráfico a las mediciones.
+      - name: Capturar el portal del entorno simulado con Chrome
+        run: |
+          google-chrome --headless --disable-gpu --hide-scrollbars --window-size=1280,800 \
+            --virtual-time-budget=3000 --screenshot=portal.png http://localhost:8080/
+          test -s portal.png
+      - name: Conservar la captura del portal
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: portal-agendaturnos
+          path: portal.png
+          if-no-files-found: error
+      - name: Registrar el diagnóstico si falla la verificación
+        if: failure()
+        run: docker compose logs --no-color
+      # El entorno es temporal y se retira incluso si falla la prueba.
+      - name: Detener el servicio y retirar la red
+        if: always()
+        run: docker compose down

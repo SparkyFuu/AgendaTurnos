@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgendaTurnos | Horas médicas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <div class="ancho barra">
+      <div class="marca">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="#007d73" d="M14 1h8a3 3 0 0 1 3 3v7h7a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7v7a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-7H4a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3h7V4a3 3 0 0 1 3-3Z"/>
+          <path d="M6 18h7l3-7 4 14 3-7h7" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        AgendaTurnos
+      </div>
+      <a class="estado" href="verificacion.html" title="Verificar el servicio">
+        <span id="estado" aria-live="polite">Verificar servicio</span>
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="ancho">
+    <section class="intro">
+      <div>
+        <h1>Agenda tu hora médica</h1>
+        <p>Elige un horario simulado para revisar los detalles de tu solicitud.</p>
+      </div>
+      <svg class="dibujo" viewBox="0 0 310 144" aria-hidden="true">
+        <path fill="#d9f2ec" d="M12 120C1 81 51 85 73 46S148 9 186 46s81 3 98 35q10 19-5 39Z"/>
+        <g fill="none" stroke="#79beb5" stroke-width="2" stroke-linecap="round">
+          <path d="M8 120h293M51 52v16m-8-8h16M239 29v11m-5.5-5.5h11M265 55v17m-8-8h16"/>
+        </g>
+        <g stroke="#143f54" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="95" y="29" width="121" height="91" rx="10" fill="#6fc5b6"/>
+          <rect x="87" y="29" width="121" height="91" rx="10" fill="#fff"/>
+          <path d="M87 55V39q0-10 10-10h101q10 0 10 10v16Z" fill="#168b82"/>
+          <rect x="109" y="18" width="8" height="22" rx="4" fill="#ffd3aa"/>
+          <rect x="179" y="18" width="8" height="22" rx="4" fill="#ffd3aa"/>
+        </g>
+        <path d="M110 72h74M110 88h74M110 104h74" stroke="#afddd8" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 20"/>
+        <circle cx="133" cy="88" r="9" fill="#087d74"/>
+        <path d="m129 88 3 3 5-6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <path d="M217 127Q166 93 187 76q15-12 30 5 15-17 30-5 21 17-30 51Z" fill="#ff9b81" stroke="#143f54" stroke-width="2.5"/>
+        <path d="M190 96h17l6-10 7 20 6-10h17" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </section>
+
+    <form class="agenda" autocomplete="off">
+      <section class="panel" aria-labelledby="horarios">
+        <h2 id="horarios">Horarios disponibles</h2>
+        <div class="columnas" aria-hidden="true">
+          <span>Especialidades</span>
+          <span>Horas disponibles</span>
+        </div>
+        <div class="fila">
+          <div class="especialidad">
+            <svg class="icono verde" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3H3v5a5 5 0 0 0 10 0V3h-3M8 13v3a5.5 5.5 0 0 0 11 0v-3"/>
+              <circle cx="19" cy="10.5" r="2.5"/>
+            </svg>
+            <div><strong>Medicina general</strong><span>Lunes</span></div>
+          </div>
+          <div class="horas">
+            <label><input type="radio" name="turno" value="09:00" checked><span>09:00</span></label>
+            <label><input type="radio" name="turno" value="11:30"><span>11:30</span></label>
+            <label><input type="radio" name="turno" value="15:00"><span>15:00</span></label>
+          </div>
+        </div>
+        <div class="fila">
+          <div class="especialidad">
+            <svg class="icono celeste" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10a8 8 0 0 1 16 0 2.5 2.5 0 0 1 0 5 8.4 8.4 0 0 1-16 0 2.5 2.5 0 0 1 0-5ZM12 4q4 3 0 4-2 0-1-2M9 12h.1M15 12h.1M10 16q2 2 4 0"/>
+            </svg>
+            <div><strong>Pediatría</strong><span>Martes</span></div>
+          </div>
+          <div class="horas">
+            <label><input type="radio" name="turno" value="08:30"><span>08:30</span></label>
+            <label><input type="radio" name="turno" value="10:00"><span>10:00</span></label>
+            <label><input type="radio" name="turno" value="14:30"><span>14:30</span></label>
+          </div>
+        </div>
+        <div class="fila">
+          <div class="especialidad">
+            <svg class="icono coral" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11C0 4 7 1 12 6c5-5 12-2 9 5M5 15l7 6 7-6M2 12h6l2-3 3 6 2-3h7"/>
+            </svg>
+            <div><strong>Cardiología</strong><span>Miércoles</span></div>
+          </div>
+          <div class="horas">
+            <label><input type="radio" name="turno" value="10:30"><span>10:30</span></label>
+            <label><input type="radio" name="turno" value="12:00"><span>12:00</span></label>
+            <label><input type="radio" name="turno" value="16:00"><span>16:00</span></label>
+          </div>
+        </div>
+        <div class="fila">
+          <div class="especialidad">
+            <svg class="icono lila" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4C6 1 1 4 4 11c2 4 1 10 4 10 2 0 1-7 4-7s2 7 4 7c3 0 2-6 4-10C23 4 18 1 12 4ZM9 6q2 2 5 1"/>
+            </svg>
+            <div><strong>Odontología</strong><span>Jueves</span></div>
+          </div>
+          <div class="horas">
+            <label><input type="radio" name="turno" value="09:30"><span>09:30</span></label>
+            <label><input type="radio" name="turno" value="13:00"><span>13:00</span></label>
+            <label><input type="radio" name="turno" value="17:30"><span>17:30</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel solicitud" aria-labelledby="solicitud">
+        <h2 id="solicitud">Solicitud de hora</h2>
+        <div class="resumen" aria-live="polite">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/>
+          </svg>
+          <div>
+            <strong id="especialidad">Medicina general</strong>
+            <span id="horario">Lunes a las 09:00 h</span>
+          </div>
+        </div>
+        <label for="centro">Centro de atención</label>
+        <select id="centro">
+          <option>Centro Norte</option>
+          <option>Centro Sur</option>
+          <option>Centro Oriente</option>
+        </select>
+        <button type="button" disabled>
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+          </svg>
+          Solicitar hora
+        </button>
+        <p class="aviso">Formulario de demostración. No se envían datos ni se reservan horas.</p>
+      </section>
+    </form>
+  </main>
+
+  <script>
+    // La disponibilidad refleja solo esta consulta a la página de verificación.
+    async function verificarServicio() {
+      const estado = document.getElementById('estado');
+      try {
+        const respuesta = await fetch('verificacion.html', { cache: 'no-store' });
+        const texto = await respuesta.text();
+        if (respuesta.status !== 200 || !/<code>AGENDATURNOS_OK<\/code>/.test(texto)) {
+          throw new Error('Verificación fallida');
+        }
+        estado.textContent = 'Servicio operativo';
+        estado.className = 'operativo';
+      } catch {
+        estado.textContent = 'Sin verificar';
+      }
+    }
+
+    // El formulario es una maqueta. Todos los cambios ocurren en el navegador.
+    const agenda = document.querySelector('.agenda');
+    agenda.addEventListener('submit', evento => evento.preventDefault());
+    for (const radio of agenda.querySelectorAll('input')) {
+      const fila = radio.closest('.fila');
+      const nombre = fila.querySelector('strong').textContent;
+      const dia = fila.querySelector('.especialidad span').textContent;
+      radio.setAttribute('aria-label', nombre + ', ' + dia + ' a las ' + radio.value);
+      radio.addEventListener('change', () => {
+        document.getElementById('especialidad').textContent = nombre;
+        document.getElementById('horario').textContent = dia + ' a las ' + radio.value + ' h';
+      });
+    }
+    verificarServicio();
+  </script>
+</body>
+</html>

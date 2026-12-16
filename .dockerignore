@@ -1,0 +1,7 @@
+# Solo los recursos públicos del sitio entran al contexto de construcción.
+**
+!site/
+!site/*.html
+!site/*.css
+!site/*.js
+!site/*.svg

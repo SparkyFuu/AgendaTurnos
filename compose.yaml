@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    # En el equipo se usa local. En Actions se usa el SHA del cambio probado.
+    image: agendaturnos:${AGENDA_TAG:-local}
+    pull_policy: never
+    container_name: agendaturnos-web
+    ports:
+      - "127.0.0.1:8080:80"
