@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+*.log
+*.tar
+*.zip
+portal.png
+evidencias/
+.vscode/
+__pycache__/
